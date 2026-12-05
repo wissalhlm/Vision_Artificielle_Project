@@ -31,6 +31,18 @@ def filtrer_contours(contours, min_area=100, max_area=None):
     return [c for c in candidats if cv2.contourArea(c) <= max_area]
 
 
+def lisser_contours(binaire, contours, marge=5):
+    """Remplit chaque pièce, l'élargit légèrement et renvoie son enveloppe convexe.
+
+    Corrige les bords rognés des pièces (fond clair en haut de l'image).
+    """
+    masque = np.zeros_like(binaire)
+    cv2.drawContours(masque, contours, -1, 255, thickness=-1)
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (marge, marge))
+    masque = cv2.dilate(masque, k)
+    return [cv2.convexHull(c) for c in trouver_contours(masque)]
+
+
 def dessiner_et_numeroter(image, contours):
     """Dessine, numérote les pièces et affiche le total. Retourne (image, nombre)."""
     sortie = cv2.cvtColor(image, cv2.COLOR_GRAY2BGR) if image.ndim == 2 else image.copy()
@@ -49,12 +61,12 @@ def detecter_pieces(binaire, image_originale, min_area=100, max_area="auto"):
     """Pipeline complet : binaire -> contours -> filtrage -> dessin et comptage."""
     binaire = preparer_binaire(binaire)
     contours = filtrer_contours(trouver_contours(binaire), min_area, max_area)
+    contours = lisser_contours(binaire, contours)
     return dessiner_et_numeroter(image_originale, contours)
 
 
 if __name__ == "__main__":
-    # Remplacer par results/coins_morphology.png après la fusion avec Hajar
-    b = cv2.imread("results/coins_binary_otsu.png", cv2.IMREAD_GRAYSCALE)
+    b = cv2.imread("results/coins_morphology.png", cv2.IMREAD_GRAYSCALE)
     o = cv2.imread("dataset/coins.png")
     if b is None or o is None:
         raise SystemExit("Image introuvable : lancer depuis la racine du projet.")
