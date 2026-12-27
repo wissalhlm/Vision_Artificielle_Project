@@ -1,28 +1,13 @@
-# Python
+# Dataset complet (à télécharger, trop lourd pour Git)
+dataset/stage1_train/
+dataset/stage1_test/
+dataset/*.zip
+
+# Sorties générées
+results/apercus/
+results/essai/
+
 __pycache__/
-*.py[cod]
-*.pyo
-
-# Virtual environments
-.venv/
-venv/
-env/
-Object Detection/
-
-# Jupyter
 .ipynb_checkpoints/
-
-# IDE
-.vscode/
-.idea/
-
-# Windows
-Thumbs.db
-Desktop.ini
-
-# Environment variables
-.env
-
-# Temporary files
-*.log
-*.tmp
+.venv/
+vision_artificielle/

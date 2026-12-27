@@ -1,0 +1,12 @@
+# Thème clair de VisionCount, couleurs de la présentation (cellule turquoise, noyau magenta)
+[theme]
+base = "light"
+primaryColor = "#127C86"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EEF6F5"
+textColor = "#0B222C"
+font = "Helvetica Neue, Arial, sans-serif"
+baseRadius = "10px"
+
+[client]
+toolbarMode = "minimal"

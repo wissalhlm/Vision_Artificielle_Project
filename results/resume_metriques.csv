@@ -1,0 +1,22 @@
+metrique,valeur
+Images évaluées,670
+Noyaux réels (total),29461
+Noyaux prédits (total),25428
+MAE comptage (noyaux),9.888
+Erreur relative moyenne de comptage,0.356
+Comptage exact (part des images),0.181
+Biais de comptage (prédits - réels),-6.019
+IoU pixel moyen,0.704
+Dice pixel moyen,0.788
+"Précision moyenne (IoU>0,5)",0.733
+"Rappel moyen (IoU>0,5)",0.684
+"F1 moyen (IoU>0,5)",0.701
+"Précision globale (IoU>0,5, tous noyaux)",0.727
+"Rappel global (IoU>0,5, tous noyaux)",0.628
+"F1 global (IoU>0,5, tous noyaux)",0.674
+IoU moyen des noyaux réels,0.627
+"Score DSB à IoU 0,50",0.618
+"Score DSB à IoU 0,75",0.454
+"Score DSB / mAP (IoU 0,50 à 0,95)",0.421
+Noyaux sur-segmentés (total),1271
+Objets sous-segmentés (total),1120
